@@ -1,0 +1,5 @@
+make[1]: Entering directory '/home/antony/Documents/project/project1/backend'
+bun run src/server.ts
+Using DATABASE_URL: postgres:****@localhost:5433/trading
+Elysia server running at http://localhost:3000
+Migrations applied

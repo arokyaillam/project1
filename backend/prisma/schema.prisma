@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tick {
+  time   DateTime @db.Timestamptz(6)
+  symbol String
+  price  Float
+  volume BigInt
+
+  @@id([time, symbol])
+  @@map("ticks")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      String   @default("user")
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}
